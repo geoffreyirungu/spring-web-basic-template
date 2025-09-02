@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: audit
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+        ddl-auto: create-drop
+logging:
+  pattern.console: "%d{yyyy-MM-dd HH:mm:ss.SSS} | LogLevel=%-5level | TransactionID=%X{TransactionID} | MicroService=${spring.application.name} | ClientIP=%X{ClientIP} | Endpoint=%X{ProcessName} | Method=%X{Method} | ProcessId=%X{ProcessId} | LogType=%X{LogType} | Identity=%X{Identity} | ResponseCode=%X{ResponseCode} | ErrorDescription=%X{Error} | LogMessage=%m %n"
+  level:
+    org.springframework.security: debug
+    org.springframework.security.oauth2: trace
+token:
+  native-issuer: ${spring.application.name}
+  foreign-issuer-uri: https://sts.windows.net/19a4db07-607d-475f-a518-0e3b699ac7d0/;https://login.microsoftonline.com/19a4db07-607d-475f-a518-0e3b699ac7d0/v2.0
+  secret: ud133qN0PtAooo2GVY9LZhb42wwwt7G771Bl43+iiRY=
+api-encryption:
+  rsa-private-key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCkTyTjiPHbLIi0EzSLnSGD/CVs8rWBCYuuUnagg0c+1C+4X9qZbvpL/SWc20EXAtMeb8l5pY+HKzm+aSzeyVj/+CcDVGuYvdSY4UhApeSOqDgSrVK2waQ9fG51fI3edlUkE4qayDNJLPGymofzOvKu7Ldoicn6nbc4PcEC6d1H1LN7olT4hZRauULcdTOTelMbNEO/K9dlQivqnYrwUEYjiVTmqFQsLwRhXjG7OzPUJnPsQZ/P9FnnI6xeY6PdFIEDCgtjU+TjEHWPQSueYPJO1Tm0JZddiiDmbZY35ziELzCniSs0c/SEuuynHFYND6Ynd+usd/QQ+EjTu2l9VQedAgMBAAECggEACR39IYUFSpCXi0pvhXm0FONGXlu/V4gkkIkx3Ok76FAUz8m90vq198Z1slT2MSUuesdgKhhWNP1giGDEpR4OCrIF1Cj4iXKrG8qQXEn4OzQ5XEvyxYJMLz86z9kX9Cqjwcs1yy3lrp9IUA1EEuqH8c3fxXSz2OyscHn4vkUkyqn7eb+QVPHeoiiD9hf85YlMWhy/h1TdJ++o/hAC8dlJayHz7gyyqZVZtrSdxtdnOAfgevY3A+E8OgqHamvyQjB+EQqtyyWKUh1rGpk3odwA87K1tqhXsBWyeJNpe3v5eBHWPk7OtL3keUtvdW9PNq1hbAcFEVFu/iGHYdQRez+08QKBgQDY47jn27a9goooBNGIJrVfaHS5J+ZCwXuD2fPxoeLoKBx9n228lcJELSoX3C7fyTyGVgsgECjKD1w3BIg7K9AywsqtXEUbvIw0gsFR/B4K/nMu7A+0L2Ld0jxk8ZOk82V0HWaydRAzaE3iaKYN7kwPwnn8hVPEK/Ajk8i8+5dLBQKBgQDB8Cbyp90f2DVupIjQT7d6jPkUz33dO8bfarxS9Dtdvc0j3tIShEvsue9t/8UwAPsjstDPyMnUY/UdN4xOCZkLyx/OQNSayGno+wSsd/FljrVdFd7h/RgxbNSmq2uMzegXRYdio65uRn6oHoSY3eviCv41hsatcZ0j/iFBTfNduQKBgQCylvCOmnBio7a3NSCDh7wZD53tSFll5oOaEkG4WaDJoR20oy5s9rO8B6R9eSRvyPg5dWg7wpKTrwozk1vJvU32Pkc9cJjHOf4IzxH4PC1QyCx4GpDjwZEbLh3k0LbOQEzty7fgglwQuHZJU/pHxkyDPZPMxswu4C8gXHQSiOgPMQKBgAag7rPciPJNsYXWmdaE4wCNUPYlIWguYt3ACC/NqTnLAvf25bc8TlwI/uYDl/nMDslpkzmG418fC4G0JFeGfHSqvKuQC7Q+pWARNFewwc920TwdQ0D2JZ2K2rnXohVt9EDXX4k/jva18h5M7LtM2oMfXRD3SlMjTvur8/cHcwoBAoGAaNhnciT+hBJeTIKnM1BhwT6rEOFGLHdwYfSTiFzQ6mf4xkmozI5bfPrpkKyfApyALzAO+4uNDgUHwdnP1DPkoLfBQZH8hPrRyG1yBIpkbD091OYVoB8Ynr8Fic5Fm8qFm1kY5BdFGl1mDehBznNYmdXwXQGXaSLLNnRQ+JSI9Xs=
+  rsa-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApE8k44jx2yyItBM0i50hg/wlbPK1gQmLrlJ2oINHPtQvuF/amW76S/0lnNtBFwLTHm/JeaWPhys5vmks3slY//gnA1RrmL3UmOFIQKXkjqg4Eq1StsGkPXxudXyN3nZVJBOKmsgzSSzxspqH8zryruy3aInJ+p23OD3BAundR9Sze6JU+IWUWrlC3HUzk3pTGzRDvyvXZUIr6p2K8FBGI4lU5qhULC8EYV4xuzsz1CZz7EGfz/RZ5yOsXmOj3RSBAwoLY1Pk4xB1j0ErnmDyTtU5tCWXXYog5m2WN+c4hC8wp4krNHP0hLrspxxWDQ+mJ3frrHf0EPhI07tpfVUHnQIDAQAB
+encryption:
+  tink-aes-gcm-key: eyJwcmltYXJ5S2V5SWQiOjY5OTQwNzY3LCJrZXkiOlt7ImtleURhdGEiOnsidHlwZVVybCI6InR5cGUuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmNyeXB0by50aW5rLkFlc0djbUtleSIsInZhbHVlIjoiR2lDRDRPZFM0RkVoTlRkWm1YUHdsVmJUVjl1VFNQQlQ4ZUFQOCtSbWZUeVo0Zz09Iiwia2V5TWF0ZXJpYWxUeXBlIjoiU1lNTUVUUklDIn0sInN0YXR1cyI6IkVOQUJMRUQiLCJrZXlJZCI6Njk5NDA3NjcsIm91dHB1dFByZWZpeFR5cGUiOiJUSU5LIn1dfQo
